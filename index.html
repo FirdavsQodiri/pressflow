@@ -1,0 +1,1305 @@
+<!DOCTYPE html>
+<html lang="tg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#034d28">
+    <title>Дафтари Матбуот (PressFlow) — Хадамоти матбуоти Раиси ноҳияи Ашт</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        gov: {
+                            green: '#046A38',
+                            dark: '#034d28',
+                            deeper: '#013019',
+                            light: '#e8f5ee',
+                            gold: '#D4AF37',
+                            goldDark: '#aa8922'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #f3f6f4;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .tab-content { animation: fadeIn 0.2s ease-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .pb-safe { padding-bottom: env(safe-area-inset-bottom, 8px); }
+        .emblem-ring {
+            box-shadow: 0 0 0 2px #D4AF37, inset 0 0 6px rgba(0,0,0,0.3);
+        }
+        /* Барои ҷобаҷогузории ҳамвори акс дар экранҳои сенсорӣ ва компютер */
+        #brand-canvas {
+            touch-action: none;
+            cursor: grab;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        #brand-canvas:active {
+            cursor: grabbing;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #046A38;
+            border: 2px solid #D4AF37;
+            cursor: pointer;
+        }
+        .rec-pulse {
+            animation: pulseRed 1.2s infinite;
+        }
+        @keyframes pulseRed {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.55); }
+            50% { box-shadow: 0 0 0 10px rgba(220, 38, 38, 0); }
+        }
+    </style>
+</head>
+<body class="text-slate-800 font-sans antialiased selection:bg-gov-green selection:text-white">
+
+    <!-- Сарлавҳаи расмӣ -->
+    <header class="sticky top-0 z-40 bg-gov-dark text-white shadow-lg border-b-2 border-gov-gold">
+        <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 rounded-full bg-gov-green emblem-ring flex items-center justify-center shrink-0">
+                    <i data-lucide="landmark" class="w-5 h-5 text-gov-gold"></i>
+                </div>
+                <div class="min-w-0">
+                    <h1 class="font-bold text-sm sm:text-base leading-tight tracking-wide flex items-center gap-1.5 truncate">
+                        Дафтари Матбуот
+                        <span class="text-[10px] font-extrabold bg-gov-gold text-gov-deeper px-1.5 py-0.5 rounded uppercase shrink-0">PressFlow</span>
+                    </h1>
+                    <p class="text-[11px] text-emerald-100/90 leading-tight truncate">Хадамоти матбуоти Раиси ноҳияи Ашт</p>
+                </div>
+            </div>
+            <div class="text-right shrink-0">
+                <p id="header-date" class="text-[11px] font-semibold text-gov-gold"></p>
+                <p class="text-[10px] text-emerald-200">Формати акс: 3:2</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Огоҳинома (Toast) -->
+    <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 hidden max-w-[92vw]">
+        <div class="bg-gov-deeper text-white px-4 py-2.5 rounded-full shadow-xl text-xs font-medium flex items-center gap-2 border border-gov-gold/70">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-gov-gold shrink-0"></i>
+            <span id="toast-message">Иҷро шуд</span>
+        </div>
+    </div>
+
+    <!-- Мундариҷаи асосӣ -->
+    <main class="max-w-3xl mx-auto px-3.5 sm:px-4 pt-4 pb-24">
+
+        <!-- ========================================================= -->
+        <!-- 1. ГЕНЕРАТОР (ХАБАР ВА ГУЗОРИШ)                           -->
+        <!-- ========================================================= -->
+        <section id="tab-generator" class="tab-content space-y-4">
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200">
+                <div class="flex items-start justify-between gap-2 mb-3">
+                    <div>
+                        <h2 class="font-bold text-gov-dark flex items-center gap-2 text-sm sm:text-base">
+                            <i data-lucide="sparkles" class="w-4 h-4 text-gov-goldDark"></i>
+                            Генератори хабар ва гузориш
+                        </h2>
+                        <p class="text-[11px] text-slate-500 mt-0.5">2 формати расмӣ бо имлои пурраи тоҷикӣ (ӣ, ӯ, қ, ғ, ҷ, ҳ)</p>
+                    </div>
+                </div>
+
+                <!-- Тугмаҳои намунаҳои тайёр -->
+                <div class="flex flex-wrap gap-2 mb-3.5">
+                    <button onclick="loadSample(1)" class="text-xs bg-gov-light hover:bg-emerald-100 text-gov-dark border border-gov-green/30 px-3 py-2 rounded-xl font-semibold flex items-center gap-1.5 transition">
+                        <i data-lucide="file-text" class="w-3.5 h-3.5 text-gov-green"></i>
+                        Маҷлиси машваратӣ
+                    </button>
+                    <button onclick="loadSample(2)" class="text-xs bg-amber-50 hover:bg-amber-100 text-amber-950 border border-gov-gold/50 px-3 py-2 rounded-xl font-semibold flex items-center gap-1.5 transition">
+                        <i data-lucide="award" class="w-3.5 h-3.5 text-gov-goldDark"></i>
+                        90-солагии Рӯзи энергетикҳо
+                    </button>
+                </div>
+
+                <div class="space-y-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Навъи чорабинӣ</label>
+                        <select id="gen-type" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium focus:outline-none focus:ring-2 focus:ring-gov-green">
+                            <option value="Маҷлиси машваратӣ">Маҷлиси машваратӣ</option>
+                            <option value="Чорабинии тантанавӣ">Чорабинии тантанавӣ (бо ишора ба Пешвои миллат)</option>
+                            <option value="Қабули шаҳрвандон">Қабули шаҳрвандон</option>
+                            <option value="Хабари фаврӣ">Хабари фаврӣ</option>
+                        </select>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div class="sm:col-span-2">
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Сарлавҳа / мавзуъ</label>
+                            <input id="gen-title" type="text" placeholder="Масалан: Маҷлиси машваратии назди Раиси ноҳияи Ашт" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-gov-green">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Сана</label>
+                            <input id="gen-date" type="date" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-gov-green">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Фактҳо, иштирокдорон ва масъалаҳои баррасишуда</label>
+                        <textarea id="gen-details" rows="4" placeholder="Раиси ноҳияи Ашт муҳтарам Шӯҳрат Муҳаммадзода, масъалаҳои рӯзнома ва супоришҳо..." class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-gov-green resize-none"></textarea>
+                    </div>
+                    <button onclick="generateNews()" class="w-full bg-gov-green hover:bg-gov-dark active:scale-[0.99] text-white font-bold py-3 rounded-xl shadow-md flex items-center justify-center gap-2 transition text-sm">
+                        <i data-lucide="wand-sparkles" class="w-4 h-4 text-gov-gold"></i>
+                        Тавлиди 2 формати расмӣ
+                    </button>
+                </div>
+            </div>
+
+            <!-- Натиҷаҳо -->
+            <div id="gen-results" class="hidden space-y-4">
+                <!-- Варианти 1: Расмӣ -->
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 border-l-4 border-l-gov-green space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-xs font-bold text-gov-dark bg-gov-light px-2.5 py-1 rounded-full">1. Сомона / АМИТ «Ховар»</span>
+                        <div class="flex gap-1.5">
+                            <button onclick="copyEl('out-formal')" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-800 px-2.5 py-1.5 rounded-lg font-medium flex items-center gap-1">
+                                <i data-lucide="copy" class="w-3.5 h-3.5"></i> Нусха
+                            </button>
+                            <button onclick="sendToQueue('Сомона / АМИТ «Ховар»', 'out-formal')" class="text-xs bg-gov-gold hover:bg-gov-goldDark text-gov-deeper px-2.5 py-1.5 rounded-lg font-bold flex items-center gap-1">
+                                <i data-lucide="send" class="w-3.5 h-3.5"></i> Ба мувофиқа фиристодан
+                            </button>
+                        </div>
+                    </div>
+                    <pre id="out-formal" class="whitespace-pre-wrap font-sans text-xs sm:text-sm text-slate-800 leading-relaxed bg-slate-50 p-3.5 rounded-xl border border-slate-200/80"></pre>
+                </div>
+
+                <!-- Варианти 2: Шабакаҳо -->
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 border-l-4 border-l-gov-gold space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-xs font-bold text-amber-950 bg-amber-50 px-2.5 py-1 rounded-full">2. Facebook / Telegram</span>
+                        <div class="flex gap-1.5">
+                            <button onclick="copyEl('out-social')" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-800 px-2.5 py-1.5 rounded-lg font-medium flex items-center gap-1">
+                                <i data-lucide="copy" class="w-3.5 h-3.5"></i> Нусха
+                            </button>
+                            <button onclick="sendToQueue('Facebook / Telegram', 'out-social')" class="text-xs bg-gov-gold hover:bg-gov-goldDark text-gov-deeper px-2.5 py-1.5 rounded-lg font-bold flex items-center gap-1">
+                                <i data-lucide="send" class="w-3.5 h-3.5"></i> Ба мувофиқа фиристодан
+                            </button>
+                        </div>
+                    </div>
+                    <pre id="out-social" class="whitespace-pre-wrap font-sans text-xs sm:text-sm text-slate-800 leading-relaxed bg-slate-50 p-3.5 rounded-xl border border-slate-200/80"></pre>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 2. ДИКТОФОН (САБТИ ОВОЗӢ, ТАБДИЛ БА МАТН ВА ХАБАР)        -->
+        <!-- ========================================================= -->
+        <section id="tab-dictaphone" class="tab-content hidden space-y-4">
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-4">
+                <div class="flex items-start justify-between gap-2">
+                    <div>
+                        <h2 class="font-bold text-gov-dark flex items-center gap-2 text-sm sm:text-base">
+                            <i data-lucide="mic" class="w-4 h-4 text-gov-goldDark"></i>
+                            Диктофони рақамии хадамоти матбуот
+                        </h2>
+                        <p class="text-[11px] text-slate-500 mt-0.5">Сабти баромад, ҷудокунии иқтибосҳо ва табдили фаврӣ ба 2 формати хабар</p>
+                    </div>
+                    <span id="rec-status-badge" class="text-[10px] font-bold bg-gov-light text-gov-dark px-2.5 py-1 rounded-full">Омода</span>
+                </div>
+
+                <!-- Визуализатор ва вақтсанҷ -->
+                <div class="bg-gov-deeper rounded-2xl p-4 border border-gov-gold/40 space-y-3">
+                    <div class="flex items-center justify-between text-white">
+                        <div class="flex items-center gap-2">
+                            <span id="rec-dot" class="w-3 h-3 rounded-full bg-emerald-400"></span>
+                            <span id="rec-timer" class="font-mono text-2xl font-extrabold tracking-wider text-gov-gold">00:00</span>
+                        </div>
+                        <span id="stt-support-label" class="text-[10px] text-emerald-200 bg-white/10 px-2.5 py-1 rounded-full">Web Audio + STT</span>
+                    </div>
+                    <canvas id="wave-canvas" width="600" height="84" class="w-full h-20 rounded-xl bg-black/25 block"></canvas>
+
+                    <!-- Тугмаҳои идоракунии сабт -->
+                    <div class="grid grid-cols-3 gap-2 pt-1">
+                        <button id="btn-record" onclick="startRecording()" class="bg-red-600 hover:bg-red-700 text-white font-bold py-2.5 px-3 rounded-xl text-xs flex items-center justify-center gap-1.5 transition">
+                            <i data-lucide="mic" class="w-4 h-4"></i> Сабт
+                        </button>
+                        <button id="btn-pause" onclick="togglePauseRecording()" disabled class="bg-amber-500/90 hover:bg-amber-500 disabled:opacity-40 text-gov-deeper font-bold py-2.5 px-3 rounded-xl text-xs flex items-center justify-center gap-1.5 transition">
+                            <i data-lucide="pause" class="w-4 h-4"></i> Таваққуф
+                        </button>
+                        <button id="btn-stop" onclick="stopRecording()" disabled class="bg-gov-gold hover:bg-gov-goldDark disabled:opacity-40 text-gov-deeper font-bold py-2.5 px-3 rounded-xl text-xs flex items-center justify-center gap-1.5 transition">
+                            <i data-lucide="square" class="w-4 h-4"></i> Қатъ ва сабт
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Намунаҳои омодаи матни баромад -->
+                <div class="space-y-1.5">
+                    <p class="text-[11px] font-semibold text-slate-600">Намунаҳои тайёри баромад барои санҷиш:</p>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="loadDictSample('energy')" class="text-xs bg-gov-light hover:bg-emerald-100 text-gov-dark border border-gov-green/30 px-3 py-1.5 rounded-xl font-semibold transition">
+                            Баромад: 90-солагии Рӯзи энергетикҳо
+                        </button>
+                        <button onclick="loadDictSample('meeting')" class="text-xs bg-amber-50 hover:bg-amber-100 text-amber-950 border border-gov-gold/50 px-3 py-1.5 rounded-xl font-semibold transition">
+                            Баромад: Маҷлиси машваратии 21 декабр
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Унвон ва матни табдилшуда -->
+                <div class="space-y-2.5">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Унвони сабт / баромад</label>
+                        <input id="dict-title" type="text" placeholder="Масалан: Суханронии Раиси ноҳияи Ашт Шӯҳрат Муҳаммадзода" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-gov-green">
+                    </div>
+                    <div>
+                        <div class="flex items-center justify-between mb-1">
+                            <label class="text-xs font-semibold text-slate-700">Матни табдилшуда (таҳриршаванда)</label>
+                            <button onclick="extractQuotes()" class="text-[11px] font-bold text-gov-green hover:underline flex items-center gap-1">
+                                <i data-lucide="quote" class="w-3 h-3"></i> Ҷудо кардани иқтибосҳо
+                            </button>
+                        </div>
+                        <textarea id="dict-transcript" rows="5" placeholder="Ҳангоми сабт матни зинда ин ҷо пайдо мешавад ё намунаро интихоб кунед..." class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-gov-green resize-none"></textarea>
+                    </div>
+
+                    <!-- Танзими ихтиёрии Gemini API барои такмили матн -->
+                    <details class="bg-slate-50 rounded-xl border border-slate-200 p-3">
+                        <summary class="text-xs font-bold text-gov-dark cursor-pointer flex items-center gap-1.5">
+                            <i data-lucide="cpu" class="w-3.5 h-3.5 text-gov-goldDark"></i>
+                            Такмил ва таҳрири матн бо Gemini API (ихтиёрӣ)
+                        </summary>
+                        <div class="mt-2.5 space-y-2">
+                            <input id="gemini-api-key" type="password" placeholder="Калиди Gemini API (дар дастгоҳ нигоҳ дошта мешавад)" oninput="saveApiKey()" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-lg text-xs">
+                            <button onclick="refineTranscriptWithGemini()" class="w-full bg-gov-dark hover:bg-gov-deeper text-white text-xs font-bold py-2 rounded-lg flex items-center justify-center gap-1.5">
+                                <i data-lucide="wand-2" class="w-3.5 h-3.5 text-gov-gold"></i> Такмили матн бо хотираи Фарзона
+                            </button>
+                        </div>
+                    </details>
+
+                    <!-- Иқтибосҳои ҷудошуда -->
+                    <div id="dict-quotes-box" class="hidden bg-gov-light/70 border border-gov-green/25 rounded-xl p-3 space-y-1.5">
+                        <p class="text-[11px] font-bold text-gov-dark flex items-center gap-1.5">
+                            <i data-lucide="quote" class="w-3.5 h-3.5 text-gov-goldDark"></i> Иқтибосҳои асосӣ
+                        </p>
+                        <ul id="dict-quotes-list" class="list-disc list-inside text-xs text-slate-800 space-y-1"></ul>
+                    </div>
+
+                    <!-- Тугмаи асосӣ: Табдил ба хабар (2 формат) -->
+                    <button onclick="convertTranscriptToNews()" class="w-full bg-gov-green hover:bg-gov-dark active:scale-[0.99] text-white font-bold py-3 rounded-xl shadow-md flex items-center justify-center gap-2 transition text-sm">
+                        <i data-lucide="arrow-right-circle" class="w-4 h-4 text-gov-gold"></i>
+                        Табдил ба хабар (2 формат)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Рӯйхати сабтҳои захирашуда -->
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
+                <div class="flex items-center justify-between">
+                    <h3 class="font-bold text-gov-dark text-sm flex items-center gap-2">
+                        <i data-lucide="folder-audio" class="w-4 h-4 text-gov-goldDark"></i>
+                        Сабтҳои захирашуда
+                    </h3>
+                    <span id="recordings-count" class="text-[11px] font-bold bg-gov-light text-gov-dark px-2.5 py-0.5 rounded-full">0 сабт</span>
+                </div>
+                <div id="recordings-list" class="space-y-2.5"></div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 3. ОМОР (11 МОҲИ СОЛИ 2026)                               -->
+        <!-- ========================================================= -->
+        <section id="tab-stats" class="tab-content hidden space-y-4">
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
+                <div>
+                    <h2 class="font-bold text-gov-dark text-sm sm:text-base flex items-center gap-2">
+                        <i data-lucide="bar-chart-3" class="w-4 h-4 text-gov-goldDark"></i>
+                        Нишондиҳандаҳои омории 11 моҳи соли 2026
+                    </h2>
+                    <p class="text-[11px] text-slate-500">Ноҳияи Ашт • барои Иҷлосияи ҷамъбастии 29 декабр</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div class="bg-gov-light p-3.5 rounded-xl border border-gov-green/25">
+                        <p class="text-xs font-semibold text-gov-dark">Буҷети маҳаллӣ</p>
+                        <p class="text-2xl font-extrabold text-gov-green mt-1">74 117,1</p>
+                        <p class="text-[11px] text-slate-600">ҳазор сомонӣ • <b>100,7%</b> (+547,5 ҳаз.)</p>
+                    </div>
+                    <div class="bg-amber-50 p-3.5 rounded-xl border border-gov-gold/40">
+                        <p class="text-xs font-semibold text-amber-950">Ҳаҷми саноат</p>
+                        <p class="text-2xl font-extrabold text-amber-900 mt-1">230 028,3</p>
+                        <p class="text-[11px] text-slate-600">ҳазор сомонӣ • <b>108,8%</b> (+21 434,5 ҳаз.)</p>
+                    </div>
+                    <div class="bg-emerald-50/70 p-3.5 rounded-xl border border-emerald-200">
+                        <p class="text-xs font-semibold text-gov-dark">Чорводорӣ</p>
+                        <p class="text-2xl font-extrabold text-gov-green mt-1">428 243,4</p>
+                        <p class="text-[11px] text-slate-600">ҳазор сомонӣ • <b>108,6%</b></p>
+                    </div>
+                    <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+                        <p class="text-xs font-semibold text-slate-700">Гардиши савдо</p>
+                        <p class="text-2xl font-extrabold text-slate-900 mt-1">523,4 млн</p>
+                        <p class="text-[11px] text-slate-600">сомонӣ • <b>112,4%</b></p>
+                    </div>
+                </div>
+
+                <!-- Иншооти ҷашнии 35-солагии Истиқлол -->
+                <div class="bg-gov-dark text-white p-4 rounded-xl border border-gov-gold/50 space-y-2">
+                    <div class="flex items-center justify-between text-xs">
+                        <span class="font-bold text-gov-gold">35-солагии Истиқлоли давлатӣ</span>
+                        <span class="font-extrabold">540 аз 744 иншоот</span>
+                    </div>
+                    <div class="w-full h-3 bg-white/15 rounded-full overflow-hidden">
+                        <div class="h-full bg-gov-gold rounded-full" style="width: 72.6%"></div>
+                    </div>
+                    <p class="text-[11px] text-emerald-100">Иҷро: <b>72,6%</b> (дар соли 2026 — 75 иншоот ба истифода дода шуд; 204 иншоот боқӣ мондааст)</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 4. МОНИТОРИНГ (08:00 ВА 15:00)                            -->
+        <!-- ========================================================= -->
+        <section id="tab-monitoring" class="tab-content hidden space-y-4">
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                    <div>
+                        <h2 class="font-bold text-gov-dark text-sm sm:text-base flex items-center gap-2">
+                            <i data-lucide="radar" class="w-4 h-4 text-gov-goldDark"></i>
+                            Мониторинги ҳаррӯза (08:00 ва 15:00)
+                        </h2>
+                        <p class="text-[11px] text-slate-500">Қайдҳо дар хотираи дастгоҳ сабт мешаванд</p>
+                    </div>
+                    <button onclick="resetMonitoring()" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 px-2.5 py-1.5 rounded-lg font-medium">Аз нав</button>
+                </div>
+
+                <!-- Басти 08:00 -->
+                <div class="border border-gov-green/25 rounded-xl p-3 bg-gov-light/40 space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-extrabold text-gov-dark flex items-center gap-1.5">
+                            <i data-lucide="sunrise" class="w-4 h-4 text-gov-goldDark"></i> Басти 08:00
+                        </span>
+                        <span id="badge-08" class="text-[10px] font-bold bg-white border border-gov-green/30 text-gov-green px-2 py-0.5 rounded-full">0 / 4</span>
+                    </div>
+                    <div id="checklist-08" class="space-y-2 text-xs"></div>
+                </div>
+
+                <!-- Басти 15:00 -->
+                <div class="border border-gov-gold/40 rounded-xl p-3 bg-amber-50/40 space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-extrabold text-amber-950 flex items-center gap-1.5">
+                            <i data-lucide="sun" class="w-4 h-4 text-gov-goldDark"></i> Басти 15:00
+                        </span>
+                        <span id="badge-15" class="text-[10px] font-bold bg-white border border-gov-gold/50 text-amber-900 px-2 py-0.5 rounded-full">0 / 4</span>
+                    </div>
+                    <div id="checklist-15" class="space-y-2 text-xs"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 5. БРЕНД-КИТ (ФОРМАТИ 3:2, DRAG/PAN, ZOOM 0.5x–3.0x)     -->
+        <!-- ========================================================= -->
+        <section id="tab-brandkit" class="tab-content hidden space-y-4">
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3.5">
+                <div class="flex items-start justify-between gap-2">
+                    <div>
+                        <h2 class="font-bold text-gov-dark text-sm sm:text-base flex items-center gap-2">
+                            <i data-lucide="image" class="w-4 h-4 text-gov-goldDark"></i>
+                            Бренд-Кит (Формати уфуқии 3:2)
+                        </h2>
+                        <p class="text-[11px] text-slate-500">1500 × 1000 пиксел • Аксро бо ангушт ё муш боло, поён, чап ва рост кашед</p>
+                    </div>
+                </div>
+
+                <!-- Боргирии акс -->
+                <div class="flex gap-2">
+                    <label class="flex-1 cursor-pointer bg-gov-light hover:bg-emerald-100 text-gov-dark border border-gov-green/40 border-dashed rounded-xl px-3 py-2.5 text-xs font-bold flex items-center justify-center gap-2 transition">
+                        <i data-lucide="upload" class="w-4 h-4"></i> Интихоби акс аз дастгоҳ
+                        <input type="file" id="bk-upload" accept="image/*" class="hidden" onchange="handlePhotoUpload(event)">
+                    </label>
+                    <button onclick="resetTransform()" class="bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 rounded-xl px-3 py-2.5 text-xs font-bold flex items-center gap-1.5 transition shrink-0">
+                        <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Барқарор (Reset)
+                    </button>
+                </div>
+
+                <!-- Canvas 1500x1000 (3:2) -->
+                <div class="relative rounded-xl overflow-hidden border-2 border-gov-green/30 shadow-md bg-gov-deeper">
+                    <canvas id="brand-canvas" width="1500" height="1000" class="w-full h-auto block"></canvas>
+                </div>
+
+                <!-- Идоракунии дуру наздик кардан (Zoom: 0.5x – 3.0x) -->
+                <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-2">
+                    <div class="flex items-center justify-between text-xs">
+                        <span class="font-bold text-slate-700 flex items-center gap-1.5">
+                            <i data-lucide="zoom-in" class="w-4 h-4 text-gov-green"></i> Андозаи акс (Zoom)
+                        </span>
+                        <span id="zoom-label" class="font-extrabold text-gov-green bg-gov-light px-2 py-0.5 rounded-md">1.00×</span>
+                    </div>
+                    <div class="flex items-center gap-2.5">
+                        <button onclick="stepZoom(-0.1)" class="w-9 h-9 rounded-lg bg-white border border-slate-300 font-bold text-base text-slate-700 flex items-center justify-center active:scale-95">−</button>
+                        <input id="zoom-slider" type="range" min="0.5" max="3.0" step="0.02" value="1.0" oninput="onZoomSlider(this.value)" class="flex-1 h-2 bg-slate-300 rounded-lg appearance-none">
+                        <button onclick="stepZoom(0.1)" class="w-9 h-9 rounded-lg bg-white border border-slate-300 font-bold text-base text-slate-700 flex items-center justify-center active:scale-95">+</button>
+                    </div>
+                    <p class="text-[10px] text-slate-500 text-center">Барои ҷобаҷогузорӣ расмро мустақиман дар экран ба тарафи дилхоҳ кашед.</p>
+                </div>
+
+                <!-- Матни сарлавҳа ва сана -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                    <div class="sm:col-span-2">
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Сарлавҳа дар поёни акс</label>
+                        <input id="bk-headline" type="text" value="Ҷаласаи навбатии Хадамоти матбуоти Раиси ноҳияи Ашт" oninput="drawBrandCanvas()" class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-gov-green">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Сана</label>
+                        <input id="bk-date" type="text" value="26.12.2026" oninput="drawBrandCanvas()" class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-gov-green">
+                    </div>
+                </div>
+
+                <!-- Зеркашӣ -->
+                <button onclick="downloadBrandPNG()" class="w-full bg-gov-green hover:bg-gov-dark active:scale-[0.99] text-white font-bold py-3 rounded-xl shadow-md flex items-center justify-center gap-2 transition text-sm">
+                    <i data-lucide="download" class="w-4 h-4 text-gov-gold"></i>
+                    Зеркашии расм (PNG • 1500×1000)
+                </button>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 6. ХОТИРА ВА МУВОФИҚА                                     -->
+        <!-- ========================================================= -->
+        <section id="tab-memory" class="tab-content hidden space-y-4">
+            <!-- Навбати мувофиқа -->
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
+                <div class="flex items-center justify-between">
+                    <h2 class="font-bold text-gov-dark text-sm sm:text-base flex items-center gap-2">
+                        <i data-lucide="clipboard-check" class="w-4 h-4 text-gov-goldDark"></i>
+                        Навбати мувофиқа
+                    </h2>
+                    <span id="queue-badge" class="text-[11px] font-bold bg-amber-100 text-amber-900 px-2.5 py-0.5 rounded-full">0 лоиҳа</span>
+                </div>
+                <div id="approval-list" class="space-y-2.5"></div>
+            </div>
+
+            <!-- Шахсиятҳои масъул ва ҳолати сомона -->
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-2.5">
+                <h3 class="font-bold text-gov-dark text-sm flex items-center gap-2 border-b border-slate-100 pb-2">
+                    <i data-lucide="users" class="w-4 h-4 text-gov-goldDark"></i>
+                    Дастурамал ва шахсони масъул
+                </h3>
+                <ul class="space-y-2 text-xs text-slate-700 leading-relaxed">
+                    <li><b>Раиси ноҳияи Ашт:</b> муҳтарам Шӯҳрат Муҳаммадзода</li>
+                    <li><b>Роҳбари филиали ҶСК «Шабакаҳои тақсимоти барқ» дар ш. Гулистон:</b> Исоев Порсо Садриддинович</li>
+                    <li><b>Раиси Кумитаи иттифоқи касабаи филиал:</b> Лолаева Ёдгорова Ҷаннат Холовна</li>
+                    <li><b>Сардори шуъбаи кадрҳои филиал:</b> Хоҷаева Шоирахон Сироҷовна</li>
+                    <li><b>Сардори Раёсати омори ноҳияи Ашт:</b> Бобоева О. Ҳ.</li>
+                    <li class="bg-amber-50 p-2.5 rounded-xl border border-gov-gold/40">
+                        <b>Сомонаи расмӣ:</b> <span class="underline">http://mihdasht.tj/</span> (дар ҳоли барқарорсозӣ; нашри ҳаррӯза дар Facebook ва Telegram).
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Навигатсияи поёнӣ (6 модул) -->
+    <nav class="fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-[0_-4px_20px_rgba(0,0,0,0.06)] pb-safe">
+        <div class="max-w-3xl mx-auto grid grid-cols-6 h-16 px-0.5">
+            <button onclick="switchTab('generator')" data-nav="generator" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-gov-green font-bold">
+                <i data-lucide="sparkles" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+                <span class="text-[9px] sm:text-[10px]">Генератор</span>
+            </button>
+            <button onclick="switchTab('dictaphone')" data-nav="dictaphone" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-slate-500 font-medium">
+                <i data-lucide="mic" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+                <span class="text-[9px] sm:text-[10px]">Диктофон</span>
+            </button>
+            <button onclick="switchTab('stats')" data-nav="stats" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-slate-500 font-medium">
+                <i data-lucide="bar-chart-3" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+                <span class="text-[9px] sm:text-[10px]">Омор</span>
+            </button>
+            <button onclick="switchTab('monitoring')" data-nav="monitoring" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-slate-500 font-medium">
+                <i data-lucide="radar" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+                <span class="text-[9px] sm:text-[10px]">Мониторинг</span>
+            </button>
+            <button onclick="switchTab('brandkit')" data-nav="brandkit" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-slate-500 font-medium">
+                <i data-lucide="image" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+                <span class="text-[9px] sm:text-[10px]">Бренд-Кит</span>
+            </button>
+            <button onclick="switchTab('memory')" data-nav="memory" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-slate-500 font-medium">
+                <i data-lucide="shield-check" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+                <span class="text-[9px] sm:text-[10px]">Хотира</span>
+            </button>
+        </div>
+    </nav>
+
+    <script>
+        // --- КАЛИДҲОИ LOCALSTORAGE ---
+        const KEYS = {
+            QUEUE: 'asht_pf_queue_v4',
+            MON_08: 'asht_pf_mon08_v4',
+            MON_15: 'asht_pf_mon15_v4',
+            RECORDINGS: 'asht_pf_recordings_v4',
+            GEMINI_KEY: 'asht_pf_gemini_key_v1'
+        };
+
+        const FARZONA_STYLE_MEMORY = `Шумо ёвари расмии Хадамоти матбуоти Раиси ноҳияи Ашт (Мақомоти иҷроияи ҳокимияти давлатии ноҳияи Ашт, Раис: муҳтарам Шӯҳрат Муҳаммадзода) ҳастед. Услуби навишти Фарзона: расмии идоравӣ, дақиқ, бо риояи пурраи ҳуруфи тоҷикӣ (ӣ, ӯ, қ, ғ, ҷ, ҳ) ва имзои «ХАДАМОТИ МАТБУОТИ РАИСИ НОҲИЯИ АШТ».`;
+
+        const MONITORING_ITEMS = [
+            'Саҳифаҳои расмии Президенти Ҷумҳурии Тоҷикистон',
+            'Хабарҳои миқёси байналмилалӣ',
+            'Хабарҳои вилояти Суғд ва ноҳияи Ашт',
+            'Фейсбуки шаҳру ноҳияҳои вилояти Суғд (Хуҷанд, Исфара, Конибодом, Истаравшан, Панҷакент, Бӯстон, Гулистон, Б. Ғафуров)'
+        ];
+
+        // --- ҲОЛАТИ БРЕНД-КИТ (1500x1000, DRAG & ZOOM) ---
+        const CANVAS_W = 1500;
+        const CANVAS_H = 1000;
+        let currentImage = null;
+        let imgOffsetX = 0;
+        let imgOffsetY = 0;
+        let imgZoom = 1.0;
+        let isDragging = false;
+        let dragStartX = 0;
+        let dragStartY = 0;
+
+        // --- ҲОЛАТИ ДИКТОФОН ---
+        let mediaRecorder = null;
+        let audioChunks = [];
+        let audioContext = null;
+        let analyser = null;
+        let micStream = null;
+        let waveAnimId = null;
+        let timerInterval = null;
+        let recSeconds = 0;
+        let isRecording = false;
+        let isPaused = false;
+        let speechRecognition = null;
+        let liveTranscript = '';
+        let recordings = loadJSON(KEYS.RECORDINGS, []);
+
+        let queue = loadJSON(KEYS.QUEUE, []);
+
+        function loadJSON(key, fallback) {
+            try {
+                const raw = localStorage.getItem(key);
+                return raw ? JSON.parse(raw) : fallback;
+            } catch (e) { return fallback; }
+        }
+        function saveJSON(key, data) {
+            try { localStorage.setItem(key, JSON.stringify(data)); } catch (e) {}
+        }
+
+        window.onload = function () {
+            lucide.createIcons();
+            const now = new Date();
+            document.getElementById('header-date').textContent = now.toLocaleDateString('tg-TJ', { day: 'numeric', month: 'short', year: 'numeric' });
+            document.getElementById('gen-date').value = now.toISOString().split('T')[0];
+
+            const savedKey = localStorage.getItem(KEYS.GEMINI_KEY);
+            if (savedKey) document.getElementById('gemini-api-key').value = savedKey;
+
+            renderMonitoring();
+            renderQueue();
+            renderRecordings();
+            drawIdleWave();
+            createDefaultScene();
+            bindCanvasDragEvents();
+        };
+
+        function switchTab(name) {
+            document.querySelectorAll('.tab-content').forEach(s => s.classList.add('hidden'));
+            document.getElementById('tab-' + name)?.classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                if (btn.dataset.nav === name) {
+                    btn.classList.add('text-gov-green', 'font-bold');
+                    btn.classList.remove('text-slate-500', 'font-medium');
+                } else {
+                    btn.classList.remove('text-gov-green', 'font-bold');
+                    btn.classList.add('text-slate-500', 'font-medium');
+                }
+            });
+            if (name === 'brandkit') drawBrandCanvas();
+            if (name === 'dictaphone' && !isRecording) drawIdleWave();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = msg;
+            t.classList.remove('hidden');
+            clearTimeout(window._t);
+            window._t = setTimeout(() => t.classList.add('hidden'), 2400);
+        }
+
+        function copyText(str) {
+            const ta = document.createElement('textarea');
+            ta.value = str;
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); showToast('Нусхабардорӣ шуд!'); } catch (e) {}
+            document.body.removeChild(ta);
+        }
+        function copyEl(id) { copyText(document.getElementById(id).innerText); }
+
+        function formatDDMMYYYY(iso) {
+            if (!iso) return '26.12.2026';
+            const [y, m, d] = iso.split('-');
+            return `${d}.${m}.${y}`;
+        }
+
+        function formatDuration(sec) {
+            const m = String(Math.floor(sec / 60)).padStart(2, '0');
+            const s = String(sec % 60).padStart(2, '0');
+            return `${m}:${s}`;
+        }
+
+        // --- 1. ГЕНЕРАТОР ---
+        function loadSample(n) {
+            if (n === 1) {
+                document.getElementById('gen-type').value = 'Маҷлиси машваратӣ';
+                document.getElementById('gen-title').value = 'Дар ноҳияи Ашт маҷлиси машваратии назди Раиси ноҳия баргузор гардид';
+                document.getElementById('gen-date').value = '2026-12-21';
+                document.getElementById('gen-details').value = 'Бо иштироки Раиси ноҳия муҳтарам Шӯҳрат Муҳаммадзода масъалаҳои иҷрои нақшаи пардохти андозҳо, обуна барои соли 2027, рафти зимистонгузаронӣ ва тақвияти фаъолияти комиссияҳои ҷамъиятӣ оид ба пешгирии коррупсия баррасӣ гардиданд.';
+            } else {
+                document.getElementById('gen-type').value = 'Чорабинии тантанавӣ';
+                document.getElementById('gen-title').value = 'Дар ноҳияи Ашт маҷлиси тантанавӣ бахшида ба 90-солагии «Рӯзи энергетикҳо» баргузор гардид';
+                document.getElementById('gen-date').value = '2026-12-19';
+                document.getElementById('gen-details').value = 'Бо иштироки Раиси ноҳия Шӯҳрат Муҳаммадзода, Исоев Порсо Садриддинович ва Лолаева Ёдгорова Ҷаннат Холовна. Қайд гардид, ки ба истифода додани Неругоҳи барқии фотоэлектрикӣ (офтобӣ) ба 90-солагии иди касбии энергетикҳо рост омад.';
+            }
+            showToast('Намуна пур карда шуд');
+        }
+
+        function generateNews() {
+            const type = document.getElementById('gen-type').value;
+            const title = document.getElementById('gen-title').value.trim();
+            const date = formatDDMMYYYY(document.getElementById('gen-date').value);
+            const details = document.getElementById('gen-details').value.trim();
+            if (!title || !details) { showToast('Сарлавҳа ва маълумоти асосиро ворид кунед'); return; }
+
+            const upper = title.toUpperCase();
+            const isFestive = type === 'Чорабинии тантанавӣ';
+            const formal = isFestive
+                ? `${upper}\n\nАШТ, ${date}. Дар ноҳияи Ашт бо иштироки Раиси ноҳия муҳтарам Шӯҳрат Муҳаммадзода ва роҳбарияти соҳа чорабинии тантанавӣ баргузор гардид. Таъкид шуд, ки бо таваҷҷуҳ ва дастгириҳои Асосгузори сулҳу ваҳдати миллӣ — Пешвои миллат, Президенти Ҷумҳурии Тоҷикистон муҳтарам Эмомалӣ Раҳмон соҳаҳои муҳими ноҳия босуръат рушд меёбанд.\n\n${details}\n\nХАДАМОТИ МАТБУОТИ РАИСИ НОҲИЯИ АШТ`
+                : `${upper}\n\nАШТ, ${date}. Дар толори Мақомоти иҷроияи ҳокимияти давлатии ноҳияи Ашт таҳти раёсати Раиси ноҳия муҳтарам Шӯҳрат Муҳаммадзода ${type.toLowerCase()} баргузор гардид.\n\n${details}\n\nВобаста ба иҷрои саривақтии дастуру супоришҳои Ҳукумати Ҷумҳурии Тоҷикистон ва Мақомоти иҷроияи ҳокимияти давлатии вилояти Суғд ба масъулон супоришҳои мушаххас дода шуд.\n\nХАДАМОТИ МАТБУОТИ РАИСИ НОҲИЯИ АШТ`;
+
+            const social = `📌 ${upper}\n\n${date} дар ноҳияи Ашт таҳти роҳбарии Раиси ноҳия муҳтарам Шӯҳрат Муҳаммадзода ${type.toLowerCase()} доир шуд.\n\n• ${details}\n\nХАДАМОТИ МАТБУОТИ РАИСИ НОҲИЯИ АШТ\n#Ашт #ШӯҳратМуҳаммадзода #ХадамотиМатбуот`;
+
+            document.getElementById('out-formal').textContent = formal;
+            document.getElementById('out-social').textContent = social;
+            document.getElementById('gen-results').classList.remove('hidden');
+            showToast('2 формати расмӣ омода шуд!');
+        }
+
+        function sendToQueue(channel, id) {
+            queue.unshift({
+                id: Date.now(),
+                channel,
+                title: document.getElementById('gen-title').value.trim() || 'Гузориши расмӣ',
+                date: formatDDMMYYYY(document.getElementById('gen-date').value),
+                content: document.getElementById(id).innerText,
+                status: 'pending'
+            });
+            saveJSON(KEYS.QUEUE, queue);
+            renderQueue();
+            showToast('Ба навбати мувофиқа фиристода шуд');
+        }
+
+        // --- 2. ДИКТОФОН ---
+        function saveApiKey() {
+            const val = document.getElementById('gemini-api-key').value.trim();
+            if (val) localStorage.setItem(KEYS.GEMINI_KEY, val);
+            else localStorage.removeItem(KEYS.GEMINI_KEY);
+        }
+
+        function loadDictSample(key) {
+            if (key === 'energy') {
+                document.getElementById('dict-title').value = 'Баромади Раиси ноҳияи Ашт — 90-солагии Рӯзи энергетикҳо';
+                document.getElementById('dict-transcript').value = 'Дар ин соли ҷашнӣ сохта ба истифода дода шудани Неругоҳи барқии фотоэлектрикӣ (офтобӣ) дар ноҳияи Ашт маҳз ба 90-солагии «Рӯзи кормандони соҳаи энергетика» рост омад. Ин рӯйдоди муҳим туҳфаи арзандаи Ҳукумати Ҷумҳурии Тоҷикистон барои сокинон ва энергетикҳои ноҳия мебошад.';
+            } else {
+                document.getElementById('dict-title').value = 'Маҷлиси машваратии 21 декабр — супоришҳои Раиси ноҳия';
+                document.getElementById('dict-transcript').value = 'Бояд пардохти андозҳо, обуна ба рӯзномаю маҷаллаҳо барои соли 2027 ва зимистонгузаронӣ таҳти назорати қатъӣ қарор дошта бошанд. Комиссияҳои ҷамъиятӣ дар асоси Низомнома ва нақшаи корӣ фаъолияти худро тақвият бахшанд.';
+            }
+            extractQuotes();
+            showToast('Намунаи баромад боргирӣ шуд');
+        }
+
+        function drawIdleWave() {
+            const c = document.getElementById('wave-canvas');
+            if (!c) return;
+            const ctx = c.getContext('2d');
+            ctx.clearRect(0, 0, c.width, c.height);
+            ctx.fillStyle = 'rgba(212, 175, 55, 0.35)';
+            const bars = 48;
+            const gap = c.width / bars;
+            for (let i = 0; i < bars; i++) {
+                const h = 8 + Math.sin(i * 0.45) * 8 + 6;
+                ctx.fillRect(i * gap + 2, (c.height - h) / 2, Math.max(2, gap - 5), h);
+            }
+        }
+
+        function startWaveVisualizer(stream) {
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                audioContext = new AudioCtx();
+                const src = audioContext.createMediaStreamSource(stream);
+                analyser = audioContext.createAnalyser();
+                analyser.fftSize = 128;
+                src.connect(analyser);
+
+                const data = new Uint8Array(analyser.frequencyBinCount);
+                const canvas = document.getElementById('wave-canvas');
+                const ctx = canvas.getContext('2d');
+
+                const render = () => {
+                    waveAnimId = requestAnimationFrame(render);
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    if (!isPaused && analyser) {
+                        analyser.getByteFrequencyData(data);
+                    }
+                    const bars = 48;
+                    const gap = canvas.width / bars;
+                    for (let i = 0; i < bars; i++) {
+                        const amp = isPaused ? 6 : (data[i % data.length] / 255) * (canvas.height - 10);
+                        const h = Math.max(6, amp);
+                        ctx.fillStyle = isPaused ? '#D4AF37' : '#34d399';
+                        ctx.fillRect(i * gap + 2, (canvas.height - h) / 2, Math.max(2, gap - 5), h);
+                    }
+                };
+                render();
+            } catch (_) {
+                drawIdleWave();
+            }
+        }
+
+        function stopWaveVisualizer() {
+            if (waveAnimId) cancelAnimationFrame(waveAnimId);
+            waveAnimId = null;
+            if (audioContext) {
+                audioContext.close().catch(() => {});
+                audioContext = null;
+            }
+            drawIdleWave();
+        }
+
+        function startSpeechRecognition() {
+            const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!SR) {
+                document.getElementById('stt-support-label').textContent = 'Танҳо сабти аудио';
+                return;
+            }
+            try {
+                speechRecognition = new SR();
+                speechRecognition.lang = 'tg-TJ';
+                speechRecognition.continuous = true;
+                speechRecognition.interimResults = true;
+                const existing = document.getElementById('dict-transcript').value.trim();
+                liveTranscript = existing ? existing + ' ' : '';
+
+                speechRecognition.onresult = (event) => {
+                    let interim = '';
+                    for (let i = event.resultIndex; i < event.results.length; i++) {
+                        const t = event.results[i][0].transcript;
+                        if (event.results[i].isFinal) liveTranscript += t + ' ';
+                        else interim += t;
+                    }
+                    document.getElementById('dict-transcript').value = (liveTranscript + interim).trim();
+                };
+                speechRecognition.start();
+                document.getElementById('stt-support-label').textContent = 'STT фаъол';
+            } catch (_) {}
+        }
+
+        function stopSpeechRecognition() {
+            if (speechRecognition) {
+                try { speechRecognition.stop(); } catch (_) {}
+                speechRecognition = null;
+            }
+        }
+
+        async function startRecording() {
+            if (isRecording) return;
+            try {
+                if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                    showToast('Микрофон дар ин браузер дастгирӣ намешавад');
+                    return;
+                }
+                micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                audioChunks = [];
+                mediaRecorder = new MediaRecorder(micStream);
+                mediaRecorder.ondataavailable = (e) => {
+                    if (e.data && e.data.size > 0) audioChunks.push(e.data);
+                };
+                mediaRecorder.onstop = () => {
+                    const blob = new Blob(audioChunks, { type: mediaRecorder.mimeType || 'audio/webm' });
+                    const reader = new FileReader();
+                    reader.onloadend = () => {
+                        const title = document.getElementById('dict-title').value.trim() || `Сабти овозӣ (${new Date().toLocaleTimeString('tg-TJ', { hour: '2-digit', minute: '2-digit' })})`;
+                        const transcript = document.getElementById('dict-transcript').value.trim();
+                        recordings.unshift({
+                            id: Date.now(),
+                            title,
+                            duration: recSeconds,
+                            date: new Date().toLocaleString('tg-TJ', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }),
+                            audioData: reader.result,
+                            transcript
+                        });
+                        saveJSON(KEYS.RECORDINGS, recordings);
+                        renderRecordings();
+                        showToast('Сабти овозӣ дар хотира захира шуд!');
+                    };
+                    reader.readAsDataURL(blob);
+                };
+
+                mediaRecorder.start();
+                isRecording = true;
+                isPaused = false;
+                recSeconds = 0;
+                document.getElementById('rec-timer').textContent = '00:00';
+                document.getElementById('rec-status-badge').textContent = 'Дар ҳоли сабт...';
+                document.getElementById('rec-status-badge').className = 'text-[10px] font-bold bg-red-100 text-red-700 px-2.5 py-1 rounded-full';
+                document.getElementById('rec-dot').className = 'w-3 h-3 rounded-full bg-red-500 rec-pulse';
+
+                document.getElementById('btn-record').disabled = true;
+                document.getElementById('btn-pause').disabled = false;
+                document.getElementById('btn-stop').disabled = false;
+
+                timerInterval = setInterval(() => {
+                    if (!isPaused) {
+                        recSeconds++;
+                        document.getElementById('rec-timer').textContent = formatDuration(recSeconds);
+                    }
+                }, 1000);
+
+                startWaveVisualizer(micStream);
+                startSpeechRecognition();
+            } catch (err) {
+                showToast('Иҷозати микрофон дода нашуд');
+            }
+        }
+
+        function togglePauseRecording() {
+            if (!isRecording || !mediaRecorder) return;
+            if (!isPaused) {
+                try { mediaRecorder.pause(); } catch (_) {}
+                stopSpeechRecognition();
+                isPaused = true;
+                document.getElementById('btn-pause').innerHTML = '<i data-lucide="play" class="w-4 h-4"></i> Идома';
+                document.getElementById('rec-status-badge').textContent = 'Таваққуф';
+            } else {
+                try { mediaRecorder.resume(); } catch (_) {}
+                startSpeechRecognition();
+                isPaused = false;
+                document.getElementById('btn-pause').innerHTML = '<i data-lucide="pause" class="w-4 h-4"></i> Таваққуф';
+                document.getElementById('rec-status-badge').textContent = 'Дар ҳоли сабт...';
+            }
+            lucide.createIcons();
+        }
+
+        function stopRecording() {
+            if (!isRecording) return;
+            clearInterval(timerInterval);
+            stopSpeechRecognition();
+            stopWaveVisualizer();
+
+            if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+                mediaRecorder.stop();
+            }
+            if (micStream) {
+                micStream.getTracks().forEach(t => t.stop());
+                micStream = null;
+            }
+
+            isRecording = false;
+            isPaused = false;
+            document.getElementById('btn-record').disabled = false;
+            document.getElementById('btn-pause').disabled = true;
+            document.getElementById('btn-pause').innerHTML = '<i data-lucide="pause" class="w-4 h-4"></i> Таваққуф';
+            document.getElementById('btn-stop').disabled = true;
+            document.getElementById('rec-status-badge').textContent = 'Захира шуд';
+            document.getElementById('rec-status-badge').className = 'text-[10px] font-bold bg-gov-light text-gov-dark px-2.5 py-1 rounded-full';
+            document.getElementById('rec-dot').className = 'w-3 h-3 rounded-full bg-emerald-400';
+            lucide.createIcons();
+        }
+
+        function extractQuotes() {
+            const text = document.getElementById('dict-transcript').value.trim();
+            if (!text) { showToast('Аввал матни баромадро ворид кунед'); return; }
+            const sentences = text.split(/(?<=[.!?])\s+/).filter(s => s.trim().length > 20);
+            const quotes = sentences.slice(0, 3);
+            const list = document.getElementById('dict-quotes-list');
+            list.innerHTML = '';
+            (quotes.length ? quotes : [text]).forEach(q => {
+                const li = document.createElement('li');
+                li.textContent = `«${q.trim()}»`;
+                list.appendChild(li);
+            });
+            document.getElementById('dict-quotes-box').classList.remove('hidden');
+            showToast('Иқтибосҳои асосӣ ҷудо шуданд');
+        }
+
+        async function refineTranscriptWithGemini() {
+            const apiKey = document.getElementById('gemini-api-key').value.trim();
+            const transcript = document.getElementById('dict-transcript').value.trim();
+            if (!apiKey) { showToast('Калиди Gemini API-ро ворид кунед'); return; }
+            if (!transcript) { showToast('Матн барои такмил вуҷуд надорад'); return; }
+
+            try {
+                showToast('Дархост ба Gemini API фиристода шуд...');
+                const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        system_instruction: { parts: [{ text: FARZONA_STYLE_MEMORY }] },
+                        contents: [{
+                            role: 'user',
+                            parts: [{ text: `Ин матни баромади диктофонро бо имлои пурраи тоҷикӣ (ӣ, ӯ, қ, ғ, ҷ, ҳ) ва услуби расмии идоравӣ такмил деҳ:\n\n${transcript}` }]
+                        }]
+                    })
+                });
+                const data = await res.json();
+                const refined = data?.candidates?.[0]?.content?.parts?.map(p => p.text).join('').trim();
+                if (refined) {
+                    document.getElementById('dict-transcript').value = refined;
+                    extractQuotes();
+                    showToast('Матн бо Gemini API такмил ёфт!');
+                } else {
+                    showToast('Ҷавоби матнӣ дарёфт нашуд');
+                }
+            } catch (e) {
+                showToast('Хатои пайвастшавӣ ба Gemini API');
+            }
+        }
+
+        function convertTranscriptToNews() {
+            const title = document.getElementById('dict-title').value.trim() || 'Баромади расмӣ дар ноҳияи Ашт';
+            const details = document.getElementById('dict-transcript').value.trim();
+            if (!details) { showToast('Аввал матни сабтро ворид кунед'); return; }
+
+            document.getElementById('gen-title').value = title;
+            document.getElementById('gen-details').value = details;
+            generateNews();
+            switchTab('generator');
+        }
+
+        function deleteRecording(id) {
+            recordings = recordings.filter(r => r.id !== id);
+            saveJSON(KEYS.RECORDINGS, recordings);
+            renderRecordings();
+            showToast('Сабт нест карда шуд');
+        }
+
+        function useRecordingTranscript(id) {
+            const rec = recordings.find(r => r.id === id);
+            if (!rec) return;
+            document.getElementById('dict-title').value = rec.title;
+            document.getElementById('dict-transcript').value = rec.transcript || '';
+            showToast('Матни сабт боргирӣ шуд');
+        }
+
+        function renderRecordings() {
+            const box = document.getElementById('recordings-list');
+            document.getElementById('recordings-count').textContent = `${recordings.length} сабт`;
+            box.innerHTML = '';
+            if (recordings.length === 0) {
+                box.innerHTML = '<p class="text-xs text-slate-400 text-center py-4">Ҳанӯз сабти овозӣ захира нашудааст.</p>';
+                return;
+            }
+            recordings.forEach(rec => {
+                const el = document.createElement('div');
+                el.className = 'p-3 rounded-xl border border-slate-200 bg-slate-50 space-y-2';
+                el.innerHTML = `
+                    <div class="flex items-start justify-between gap-2">
+                        <div>
+                            <h4 class="font-bold text-xs text-slate-800">${rec.title}</h4>
+                            <p class="text-[10px] text-slate-500">${rec.date} • Давомнокӣ: ${formatDuration(rec.duration || 0)}</p>
+                        </div>
+                        <button onclick="deleteRecording(${rec.id})" class="text-slate-400 hover:text-red-600 p-1"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                    </div>
+                    ${rec.audioData ? `<audio controls src="${rec.audioData}" class="w-full h-9"></audio>` : ''}
+                    ${rec.transcript ? `<p class="text-[11px] text-slate-700 bg-white p-2 rounded-lg border border-slate-200 line-clamp-2">${rec.transcript}</p>` : ''}
+                    <div class="flex gap-2">
+                        <button onclick="useRecordingTranscript(${rec.id})" class="flex-1 bg-white border border-gov-green/30 text-gov-dark text-[11px] font-bold py-1.5 rounded-lg">Боргирии матн</button>
+                        <button onclick="useRecordingTranscript(${rec.id}); convertTranscriptToNews();" class="flex-1 bg-gov-green text-white text-[11px] font-bold py-1.5 rounded-lg">Табдил ба хабар</button>
+                    </div>
+                `;
+                box.appendChild(el);
+            });
+            lucide.createIcons();
+        }
+
+        // --- 4. МОНИТОРИНГ ---
+        function renderMonitoring() {
+            const draw = (cid, bid, key) => {
+                const st = loadJSON(key, [false, false, false, false]);
+                const box = document.getElementById(cid);
+                box.innerHTML = '';
+                let done = 0;
+                MONITORING_ITEMS.forEach((txt, i) => {
+                    if (st[i]) done++;
+                    const lbl = document.createElement('label');
+                    lbl.className = 'flex items-start gap-2.5 bg-white p-2.5 rounded-lg border border-slate-200 cursor-pointer';
+                    lbl.innerHTML = `<input type="checkbox" ${st[i] ? 'checked' : ''} class="mt-0.5 w-4 h-4 accent-[#046A38]" onchange="toggleMon('${key}', ${i})"><span class="${st[i] ? 'line-through text-slate-400' : 'text-slate-800'}">${i + 1}. ${txt}</span>`;
+                    box.appendChild(lbl);
+                });
+                document.getElementById(bid).textContent = `${done} / 4`;
+            };
+            draw('checklist-08', 'badge-08', KEYS.MON_08);
+            draw('checklist-15', 'badge-15', KEYS.MON_15);
+        }
+        function toggleMon(key, idx) {
+            const st = loadJSON(key, [false, false, false, false]);
+            st[idx] = !st[idx];
+            saveJSON(key, st);
+            renderMonitoring();
+        }
+        function resetMonitoring() {
+            saveJSON(KEYS.MON_08, [false, false, false, false]);
+            saveJSON(KEYS.MON_15, [false, false, false, false]);
+            renderMonitoring();
+            showToast('Рӯйхати мониторинг аз нав шуд');
+        }
+
+        // --- 5. БРЕНД-КИТ (1500x1000, DRAG/PAN, ZOOM 0.5x–3.0x) ---
+        function createDefaultScene() {
+            const off = document.createElement('canvas');
+            off.width = 1800; off.height = 1200;
+            const c = off.getContext('2d');
+            const g = c.createLinearGradient(0, 0, off.width, off.height);
+            g.addColorStop(0, '#0f5c3a');
+            g.addColorStop(0.5, '#046A38');
+            g.addColorStop(1, '#02351c');
+            c.fillStyle = g;
+            c.fillRect(0, 0, off.width, off.height);
+
+            c.strokeStyle = 'rgba(212, 175, 55, 0.16)';
+            c.lineWidth = 4;
+            for (let i = -200; i < 2000; i += 140) {
+                c.beginPath(); c.moveTo(i, 0); c.lineTo(i - 300, off.height); c.stroke();
+            }
+            c.fillStyle = 'rgba(255,255,255,0.12)';
+            c.beginPath(); c.arc(900, 520, 260, 0, Math.PI * 2); c.fill();
+            c.fillStyle = 'rgba(255,255,255,0.85)';
+            c.font = 'bold 46px Inter, sans-serif';
+            c.textAlign = 'center';
+            c.fillText('НАМУНАИ АКС (3:2)', 900, 505);
+            c.font = '500 30px Inter, sans-serif';
+            c.fillStyle = 'rgba(212,175,55,0.95)';
+            c.fillText('Аксро кашед ва андозаашро танзим кунед', 900, 560);
+
+            const img = new Image();
+            img.onload = () => {
+                currentImage = img;
+                resetTransform();
+            };
+            img.src = off.toDataURL('image/png');
+        }
+
+        function handlePhotoUpload(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = ev => {
+                const img = new Image();
+                img.onload = () => {
+                    currentImage = img;
+                    resetTransform();
+                    showToast('Акс боргирӣ шуд — онро ҷобаҷогузорӣ кунед');
+                };
+                img.src = ev.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function resetTransform() {
+            imgOffsetX = 0;
+            imgOffsetY = 0;
+            imgZoom = 1.0;
+            document.getElementById('zoom-slider').value = '1.0';
+            document.getElementById('zoom-label').textContent = '1.00×';
+            drawBrandCanvas();
+        }
+
+        function onZoomSlider(val) {
+            imgZoom = Math.min(3.0, Math.max(0.5, parseFloat(val)));
+            document.getElementById('zoom-label').textContent = imgZoom.toFixed(2) + '×';
+            drawBrandCanvas();
+        }
+
+        function stepZoom(delta) {
+            const next = Math.min(3.0, Math.max(0.5, imgZoom + delta));
+            document.getElementById('zoom-slider').value = next.toFixed(2);
+            onZoomSlider(next);
+        }
+
+        function bindCanvasDragEvents() {
+            const canvas = document.getElementById('brand-canvas');
+            const getCanvasScale = () => {
+                const rect = canvas.getBoundingClientRect();
+                return rect.width ? CANVAS_W / rect.width : 1;
+            };
+
+            canvas.addEventListener('pointerdown', (e) => {
+                isDragging = true;
+                canvas.setPointerCapture(e.pointerId);
+                dragStartX = e.clientX;
+                dragStartY = e.clientY;
+            });
+
+            canvas.addEventListener('pointermove', (e) => {
+                if (!isDragging) return;
+                const scale = getCanvasScale();
+                imgOffsetX += (e.clientX - dragStartX) * scale;
+                imgOffsetY += (e.clientY - dragStartY) * scale;
+                dragStartX = e.clientX;
+                dragStartY = e.clientY;
+                drawBrandCanvas();
+            });
+
+            const endDrag = (e) => {
+                isDragging = false;
+                try { canvas.releasePointerCapture(e.pointerId); } catch (_) {}
+            };
+            canvas.addEventListener('pointerup', endDrag);
+            canvas.addEventListener('pointercancel', endDrag);
+        }
+
+        function drawBrandCanvas() {
+            const canvas = document.getElementById('brand-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            canvas.width = CANVAS_W;
+            canvas.height = CANVAS_H;
+
+            ctx.fillStyle = '#013019';
+            ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
+
+            if (currentImage) {
+                const baseScale = Math.max(CANVAS_W / currentImage.width, CANVAS_H / currentImage.height);
+                const drawW = currentImage.width * baseScale * imgZoom;
+                const drawH = currentImage.height * baseScale * imgZoom;
+                const x = (CANVAS_W - drawW) / 2 + imgOffsetX;
+                const y = (CANVAS_H - drawH) / 2 + imgOffsetY;
+                ctx.drawImage(currentImage, x, y, drawW, drawH);
+            }
+
+            const grad = ctx.createLinearGradient(0, CANVAS_H * 0.62, 0, CANVAS_H);
+            grad.addColorStop(0, 'rgba(3, 77, 40, 0)');
+            grad.addColorStop(0.75, 'rgba(3, 77, 40, 0.85)');
+            grad.addColorStop(1, 'rgba(1, 48, 25, 0.96)');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, CANVAS_H * 0.62, CANVAS_W, CANVAS_H * 0.38);
+
+            ctx.fillStyle = '#D4AF37';
+            ctx.fillRect(0, CANVAS_H - 16, CANVAS_W, 16);
+
+            ctx.fillStyle = 'rgba(4, 106, 56, 0.92)';
+            ctx.fillRect(42, 38, 680, 68);
+            ctx.fillStyle = '#D4AF37';
+            ctx.fillRect(42, 38, 12, 68);
+            ctx.fillStyle = '#FFFFFF';
+            ctx.font = 'bold 26px Inter, sans-serif';
+            ctx.textAlign = 'left';
+            ctx.fillText('ХАДАМОТИ МАТБУОТИ РАИСИ НОҲИЯИ АШТ', 74, 81);
+
+            const dateText = document.getElementById('bk-date').value.trim() || '26.12.2026';
+            ctx.fillStyle = 'rgba(4, 106, 56, 0.92)';
+            ctx.fillRect(CANVAS_W - 252, 38, 210, 68);
+            ctx.fillStyle = '#D4AF37';
+            ctx.font = 'bold 28px Inter, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(dateText, CANVAS_W - 147, 82);
+
+            const headline = document.getElementById('bk-headline').value.trim();
+            ctx.fillStyle = '#FFFFFF';
+            ctx.font = 'bold 46px Inter, sans-serif';
+            ctx.textAlign = 'left';
+            wrapText(ctx, headline, 52, CANVAS_H - 115, CANVAS_W - 104, 56);
+        }
+
+        function wrapText(ctx, text, x, y, maxWidth, lineHeight) {
+            if (!text) return;
+            const words = text.split(' ');
+            let line = '';
+            const lines = [];
+            for (let i = 0; i < words.length; i++) {
+                const test = line + words[i] + ' ';
+                if (ctx.measureText(test).width > maxWidth && i > 0) {
+                    lines.push(line.trim());
+                    line = words[i] + ' ';
+                } else {
+                    line = test;
+                }
+            }
+            lines.push(line.trim());
+            const startY = lines.length > 1 ? y - (lines.length - 1) * lineHeight + 25 : y + 35;
+            lines.slice(0, 2).forEach((l, idx) => ctx.fillText(l, x, startY + idx * lineHeight));
+        }
+
+        function downloadBrandPNG() {
+            const canvas = document.getElementById('brand-canvas');
+            const link = document.createElement('a');
+            link.download = `asht-brandkit-3x2-${Date.now()}.png`;
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+            showToast('Расми 1500×1000 (PNG) зеркашӣ шуд!');
+        }
+
+        // --- 6. ХОТИРА ВА МУВОФИҚА ---
+        function setStatus(id, status) {
+            const item = queue.find(q => q.id === id);
+            if (!item) return;
+            item.status = status;
+            saveJSON(KEYS.QUEUE, queue);
+            renderQueue();
+            showToast(status === 'approved' ? 'Тасдиқ шуд' : 'Барои ислоҳ баргардонида шуд');
+        }
+        function removeItem(id) {
+            queue = queue.filter(q => q.id !== id);
+            saveJSON(KEYS.QUEUE, queue);
+            renderQueue();
+        }
+        function renderQueue() {
+            const box = document.getElementById('approval-list');
+            document.getElementById('queue-badge').textContent = `${queue.length} лоиҳа`;
+            box.innerHTML = '';
+            if (queue.length === 0) {
+                box.innerHTML = '<p class="text-xs text-slate-400 text-center py-4">Ҳанӯз лоиҳаи нав фиристода нашудааст.</p>';
+                return;
+            }
+            queue.forEach(item => {
+                const cls = item.status === 'approved' ? 'bg-gov-green text-white' : (item.status === 'revision' ? 'bg-red-100 text-red-800' : 'bg-amber-100 text-amber-900');
+                const txt = item.status === 'approved' ? 'Тасдиқшуда' : (item.status === 'revision' ? 'Барои ислоҳ' : 'Дар интизор');
+                const el = document.createElement('div');
+                el.className = 'p-3 rounded-xl border border-slate-200 bg-slate-50 space-y-2';
+                el.innerHTML = `
+                    <div class="flex items-start justify-between gap-2">
+                        <div class="space-y-1">
+                            <div class="flex flex-wrap gap-1.5 items-center">
+                                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${cls}">${txt}</span>
+                                <span class="text-[10px] bg-white border border-slate-200 px-2 py-0.5 rounded-full">${item.channel}</span>
+                                <span class="text-[10px] text-slate-400">${item.date}</span>
+                            </div>
+                            <h4 class="font-bold text-xs text-slate-800">${item.title}</h4>
+                        </div>
+                        <button onclick="removeItem(${item.id})" class="text-slate-400 hover:text-red-600 p-1"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                    </div>
+                    <p class="text-[11px] text-slate-700 whitespace-pre-wrap line-clamp-3">${item.content}</p>
+                    <div class="flex gap-2">
+                        <button onclick="setStatus(${item.id}, 'approved')" class="flex-1 bg-gov-green text-white text-xs font-bold py-1.5 rounded-lg">Тасдиқ</button>
+                        <button onclick="setStatus(${item.id}, 'revision')" class="flex-1 bg-amber-100 text-amber-950 text-xs font-bold py-1.5 rounded-lg">Ислоҳ</button>
+                    </div>`;
+                box.appendChild(el);
+            });
+            lucide.createIcons();
+        }
+    </script>
+</body>
+</html>
