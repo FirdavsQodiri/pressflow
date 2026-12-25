@@ -1,0 +1,199 @@
+name: Build APK
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Create Android project
+        run: |
+          P=android/app/src/main
+          mkdir -p $P/java/tj/asht/pressflow $P/assets $P/res/drawable
+
+          cat > android/settings.gradle <<'X'
+          pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
+          dependencyResolutionManagement { repositories { google(); mavenCentral() } }
+          include ':app'
+          X
+
+          cat > android/build.gradle <<'X'
+          plugins { id 'com.android.application' version '8.5.2' apply false }
+          X
+
+          cat > android/app/build.gradle <<'X'
+          plugins { id 'com.android.application' }
+          android {
+              namespace 'tj.asht.pressflow'
+              compileSdk 34
+              defaultConfig {
+                  applicationId 'tj.asht.pressflow'
+                  minSdk 29
+                  targetSdk 34
+                  versionCode 1
+                  versionName '1.0'
+              }
+          }
+          X
+
+          cat > $P/AndroidManifest.xml <<'X'
+          <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+              <uses-permission android:name="android.permission.INTERNET"/>
+              <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+              <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS"/>
+              <application android:label="PressFlow" android:icon="@drawable/icon"
+                  android:theme="@android:style/Theme.Material.Light.NoActionBar">
+                  <activity android:name=".MainActivity" android:exported="true"
+                      android:windowSoftInputMode="adjustResize"
+                      android:configChanges="orientation|screenSize|keyboardHidden|uiMode">
+                      <intent-filter>
+                          <action android:name="android.intent.action.MAIN"/>
+                          <category android:name="android.intent.category.LAUNCHER"/>
+                      </intent-filter>
+                  </activity>
+              </application>
+          </manifest>
+          X
+
+          cat > $P/res/drawable/icon.xml <<'X'
+          <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="oval">
+              <solid android:color="#046A38"/>
+              <stroke android:width="4dp" android:color="#D4AF37"/>
+              <size android:width="48dp" android:height="48dp"/>
+          </shape>
+          X
+
+          cat > $P/java/tj/asht/pressflow/MainActivity.java <<'X'
+          package tj.asht.pressflow;
+
+          import android.Manifest;
+          import android.app.Activity;
+          import android.content.ContentValues;
+          import android.content.Intent;
+          import android.content.pm.PackageManager;
+          import android.net.Uri;
+          import android.os.Bundle;
+          import android.provider.MediaStore;
+          import android.util.Base64;
+          import android.webkit.*;
+          import android.widget.Toast;
+          import java.io.*;
+          import java.nio.charset.StandardCharsets;
+
+          public class MainActivity extends Activity {
+              private WebView web;
+              private ValueCallback<Uri[]> fileCallback;
+              private PermissionRequest pending;
+
+              @Override
+              protected void onCreate(Bundle state) {
+                  super.onCreate(state);
+                  web = new WebView(this);
+                  setContentView(web);
+                  WebSettings s = web.getSettings();
+                  s.setJavaScriptEnabled(true);
+                  s.setDomStorageEnabled(true);
+                  s.setMediaPlaybackRequiresUserGesture(false);
+                  web.setWebViewClient(new WebViewClient());
+                  web.setWebChromeClient(new WebChromeClient() {
+                      @Override
+                      public void onPermissionRequest(PermissionRequest r) {
+                          if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) {
+                              r.grant(new String[]{PermissionRequest.RESOURCE_AUDIO_CAPTURE});
+                          } else {
+                              pending = r;
+                              requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO}, 2);
+                          }
+                      }
+                      @Override
+                      public boolean onShowFileChooser(WebView v, ValueCallback<Uri[]> cb, FileChooserParams p) {
+                          if (fileCallback != null) fileCallback.onReceiveValue(null);
+                          fileCallback = cb;
+                          startActivityForResult(p.createIntent(), 1);
+                          return true;
+                      }
+                  });
+                  web.setDownloadListener((url, ua, cd, mime, len) -> savePng(url));
+                  try (InputStream in = getAssets().open("index.html")) {
+                      ByteArrayOutputStream out = new ByteArrayOutputStream();
+                      byte[] buf = new byte[8192];
+                      int n;
+                      while ((n = in.read(buf)) > 0) out.write(buf, 0, n);
+                      web.loadDataWithBaseURL("https://pressflow.local/",
+                          new String(out.toByteArray(), StandardCharsets.UTF_8), "text/html", "UTF-8", null);
+                  } catch (IOException e) {
+                      throw new RuntimeException(e);
+                  }
+              }
+
+              private void savePng(String url) {
+                  if (!url.startsWith("data:image/png;base64,")) return;
+                  try {
+                      byte[] data = Base64.decode(url.substring(url.indexOf(',') + 1), Base64.DEFAULT);
+                      ContentValues v = new ContentValues();
+                      v.put(MediaStore.Images.Media.DISPLAY_NAME, "pressflow-" + System.currentTimeMillis() + ".png");
+                      v.put(MediaStore.Images.Media.MIME_TYPE, "image/png");
+                      v.put(MediaStore.Images.Media.RELATIVE_PATH, "Pictures/PressFlow");
+                      Uri uri = getContentResolver().insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, v);
+                      try (OutputStream out = getContentResolver().openOutputStream(uri)) {
+                          out.write(data);
+                      }
+                      Toast.makeText(this, "Дар Галерея нигоҳ дошта шуд", Toast.LENGTH_LONG).show();
+                  } catch (Exception e) {
+                      Toast.makeText(this, "Хатогӣ: " + e.getMessage(), Toast.LENGTH_LONG).show();
+                  }
+              }
+
+              @Override
+              public void onRequestPermissionsResult(int code, String[] perms, int[] results) {
+                  if (code != 2 || pending == null) return;
+                  if (results.length > 0 && results[0] == PackageManager.PERMISSION_GRANTED) {
+                      pending.grant(new String[]{PermissionRequest.RESOURCE_AUDIO_CAPTURE});
+                  } else {
+                      pending.deny();
+                  }
+                  pending = null;
+              }
+
+              @Override
+              protected void onActivityResult(int code, int result, Intent data) {
+                  if (code != 1 || fileCallback == null) return;
+                  fileCallback.onReceiveValue(WebChromeClient.FileChooserParams.parseResult(result, data));
+                  fileCallback = null;
+              }
+          }
+          X
+
+      - name: Add index.html and libraries
+        run: |
+          curl -fsSL https://cdn.tailwindcss.com/3.4.17 -o tailwind.js
+          curl -fsSL https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js -o lucide.js
+          python3 - <<'X'
+          html = open('index.html', encoding='utf-8').read()
+          for url, name in [('https://cdn.tailwindcss.com', 'tailwind.js'),
+                            ('https://unpkg.com/lucide@latest', 'lucide.js')]:
+              tag = '<script src="%s"></script>' % url
+              assert tag in html, 'Not found: ' + tag
+              code = open(name, encoding='utf-8').read().replace('</script', '<\\/script')
+              html = html.replace(tag, '<script>' + code + '</script>')
+          open('android/app/src/main/assets/index.html', 'w', encoding='utf-8').write(html)
+          X
+
+      - name: Build
+        run: gradle -p android assembleDebug
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PressFlow-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
